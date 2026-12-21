@@ -1,0 +1,6 @@
+#include <windows.h>
+
+#define WGC_MODULE_NAME "wgc_border_hook.dll"
+#define WGC_MODULE_DESCRIPTION "WGC Borderless Win10 hook module"
+#define WGC_MODULE_FILETYPE VFT_DLL
+#include "version_block.rc"

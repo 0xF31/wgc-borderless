@@ -1,0 +1,23 @@
+#include "resource_ids.h"
+#include <windows.h>
+#include <commctrl.h>
+
+#define WGC_MODULE_NAME "wgc-borderless-win10.exe"
+#define WGC_MODULE_DESCRIPTION "WGC Borderless Win10"
+#define WGC_MODULE_FILETYPE VFT_APP
+#include "version_block.rc"
+
+101 RCDATA "build\\obj\\wgc_border_hook.dll"
+1 RT_MANIFEST "resources\\app.manifest"
+
+IDD_MAIN DIALOGEX 0, 0, 210, 92
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "WGC Borderless Win10"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Choose an action:", -1, 12, 12, 186, 12
+    PUSHBUTTON "Install", IDC_INSTALL, 12, 31, 86, 23
+    PUSHBUTTON "Uninstall", IDC_UNINSTALL, 112, 31, 86, 23
+    LTEXT "Ready.", IDC_STATUS, 12, 64, 186, 12
+    CONTROL "", IDC_PROGRESS, "msctls_progress32", WS_CHILD | PBS_MARQUEE, 12, 79, 186, 8
+END

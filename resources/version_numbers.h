@@ -1,0 +1,14 @@
+#ifndef WGC_VERSION_NUMBERS_H
+#define WGC_VERSION_NUMBERS_H
+
+#define WGC_VERSION_MAJOR 1
+#define WGC_VERSION_MINOR 0
+#define WGC_VERSION_BUILD 0
+#define WGC_VERSION_REVISION 0
+
+#define WGC_VERSION_TEXT "1.0.0.0"
+#define WGC_PRODUCT_NAME "WGC Borderless Win10"
+#define WGC_COMPANY_NAME "WGC Borderless Win10"
+#define WGC_LEGAL_COPYRIGHT "MIT License, Copyright (c) 2026 0xF31"
+
+#endif
