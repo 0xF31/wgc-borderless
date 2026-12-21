@@ -1,4 +1,4 @@
-# WGC Yellow Border Remover
+# wgc yellow border remover
 
 This utility hides the yellow Windows Graphics Capture border on **Windows 10 x64 builds 19044 and 19045**. It downloads the matching Microsoft symbols, loads a DLL into `dwm.exe`, and hooks the border function in memory. It does not modify Windows system files. Run it only on a computer you administer.
 
