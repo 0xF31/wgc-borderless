@@ -1,30 +1,45 @@
-# WGC yellow border remover
+# WGC Borderless Win10
 
-This utility hides the yellow Windows Graphics Capture border on **Windows 10 x64 builds 19044 and 19045**. It downloads the matching Microsoft symbols, loads a DLL into `dwm.exe`, and hooks the border function in memory. It does not modify Windows system files. Run it only on a computer you administer.
+Hides the yellow Windows Graphics Capture border on **Windows 10 x64 (builds 19044 and 19045)**.
+
+Written in pure Rust + Tauri 2. It downloads matching Microsoft symbols, resolves the border symbol (`pdb`), injects a pure-Rust x64 hook DLL (`retour`) into `dwm.exe`, and hooks the border call in memory without touching Windows system files.
 
 ## Requirements
 
-- Windows 10 x64, build 19044 or 19045
-- Administrator rights to install, remove, or reapply the hook
-- Internet access to Microsoft's symbol server when symbols are not cached
-
-Other Windows builds are rejected. A Windows update can change the relevant symbol, so the utility resolves it for the installed build.
-
-## Use
-
-Run the executable as administrator and choose **Install** or **Uninstall**.
+- Windows 10 x64, build `19044` or `19045`
+- Administrator rights
+- Internet access on first install (Microsoft symbol server)
+- Microsoft Edge WebView2 Runtime
 
 ## Build
 
-Install Visual Studio 2022 or Build Tools with the C++ desktop tools and Windows SDK. In the **x64 Native Tools Command Prompt**, run:
+Requires Rust (`x86_64-pc-windows-msvc`) and Visual Studio C++ Build Tools (linker).
 
-```cmd
-nmake
+```powershell
+cargo build --release
 ```
 
-## Credits and licenses
+Output: `target\release\wgc-borderless-win10.exe` (embeds the hook DLL automatically).
+
+## Usage
+
+Run `wgc-borderless-win10.exe` as administrator and click **Install patch** or **Uninstall patch**.
+
+- **Install:** copies the binary and DLL to `%ProgramFiles%\WgcBorderlessWin10`, caches symbols, applies the hook, and creates a sign-in task (`--background`, headless).
+- **Uninstall:** removes the sign-in task and schedules file cleanup. Restart Windows after uninstalling so `dwm.exe` releases the DLL.
+
+## Structure
+
+```text
+app/             Tauri 2 desktop app (domain/, infra/, commands, tauri.conf.json)
+crates/shared/   Shared hook ABI, Windows build check, PE RSDS parser
+crates/hook/     Pure-Rust x64 DLL injected into dwm.exe
+ui/              Dark desktop UI (HTML, CSS, JS, bundled Geist font)
+```
+
+## Credits & License
 
 - [DWM Custom Projection Border](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/dwm-custom-projection-border.wh.cpp)
-- [MinHook](https://github.com/TsudaKageyu/minhook)
+- [retour](https://github.com/Hpmason/retour-rs) · [pdb](https://github.com/willglynn/pdb) · [windows-rs](https://github.com/microsoft/windows-rs)
 
-This project is licensed under [MIT](LICENSE). Bundled MinHook retains [its own license](third_party/minhook/LICENSE).
+Licensed under [MIT](LICENSE).

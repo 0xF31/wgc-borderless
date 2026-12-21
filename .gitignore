@@ -1,5 +1,9 @@
+/target/
+/app/gen/
+/tests/
 /build/
 .vs/
+.playwright-cli/
 *.user
 *.suo
 *.VC.db

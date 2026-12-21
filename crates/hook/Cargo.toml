@@ -1,0 +1,22 @@
+[package]
+name = "wgc-hook"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust x64 DWM hook DLL for WGC Patcher"
+
+[lib]
+name = "wgc_border_hook"
+crate-type = ["cdylib"]
+
+[dependencies]
+wgc-shared = { path = "../shared" }
+retour = { version = "0.4.0-alpha.4", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemServices",
+] }
+
+[build-dependencies]
+tauri-winres = "0.3"
