@@ -14,6 +14,7 @@ fn main() {
     let target = env::var("TARGET").unwrap_or_else(|_| "x86_64-pc-windows-msvc".to_string());
 
     for rel in [
+        "app/icons",
         "crates/shared/Cargo.toml",
         "crates/shared/src/lib.rs",
         "crates/hook/Cargo.toml",
