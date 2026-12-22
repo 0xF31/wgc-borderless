@@ -33,7 +33,7 @@ impl Drop for WinHttpHandle {
 }
 
 fn download_pdb(index: &str, dest: &Path) -> Result<(), String> {
-    let ua = to_wide_null("wgc-borderless-win10/1.0");
+    let ua = to_wide_null("wgc-borderless/1.0");
     let host = to_wide_null("msdl.microsoft.com");
     let method = to_wide_null("GET");
     let path_str = format!("/download/symbols/uDWM.pdb/{index}/uDWM.pdb");

@@ -39,5 +39,5 @@ fn main() {
             commands::open_author_profile
         ])
         .run(tauri::generate_context!())
-        .expect("error while running WGC Patcher");
+        .expect("error while running WGC Borderless");
 }

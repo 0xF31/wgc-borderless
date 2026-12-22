@@ -15,7 +15,7 @@ pub fn parse_cli_mode(args: &[String]) -> Result<CliMode, String> {
         [_, flag] if flag == "--uninstall" => Ok(CliMode::Gui {
             auto_uninstall: true,
         }),
-        _ => Err("Usage: wgc-borderless-win10.exe [--uninstall | --background]".to_string()),
+        _ => Err("Usage: wgc-borderless.exe [--uninstall | --background]".to_string()),
     }
 }
 

@@ -21,6 +21,7 @@ use windows::Win32::System::Variant::{
     VariantClear, VARIANT, VARIANT_0, VARIANT_0_0, VARIANT_0_0_0, VT_BSTR,
 };
 
+// Keep the task ID stable so existing startup tasks can be updated or removed.
 const TASK_NAME: &str = "WgcBorderlessWin10";
 
 struct OwnedVariant(VARIANT);

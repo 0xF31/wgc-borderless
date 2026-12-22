@@ -3616,7 +3616,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "wgc-borderless-win10"
+name = "wgc-borderless"
 version = "1.0.0"
 dependencies = [
  "pdb",

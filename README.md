@@ -1,37 +1,31 @@
-# WGC Borderless Win10
+# WGC Borderless
 
-Hides the yellow **Windows Graphics Capture (WGC)** border on **Windows 10 x64 (builds 19044 and 19045)**.
+Removes the yellow border from Windows Graphics Capture.
 
-Written in Rust with Tauri 2. It downloads matching Microsoft symbols, resolves the border symbol, injects a pure-Rust x64 hook DLL into `dwm.exe`, and hooks the border call in memory without touching Windows system files.
+<p align="center">
+  <img src="assets/screenshot.png" alt="WGC Borderless window">
+</p>
 
 ## Requirements
 
 - Windows 10 x64, build `19044` or `19045`.
-- Administrator rights to install or uninstall the patch.
 - [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
-- Internet access to download Microsoft symbols when they are not cached.
+
+## Download
+
+[wgc-borderless.exe](https://github.com/0xF31/wgc-borderless/releases/latest/download/wgc-borderless.exe)
 
 ## Usage
 
-1. Download [wgc-borderless-win10.exe](https://github.com/0xF31/wgc-yellow-border-remover/releases/download/v1.0.0/wgc-borderless-win10.exe).
-2. Right-click the executable and select **Run as administrator**.
-3. Click **Install patch** to apply it immediately.
+1. Run `wgc-borderless.exe` as administrator.
+2. Click **Install patch**.
 
-Installation stores the app, hook DLL, and cached symbols in `%ProgramFiles%\WgcBorderlessWin10` and creates a scheduled task to reapply the patch at sign-in.
+The patch reapplies automatically at sign-in. To uninstall, run the app as administrator, click **Uninstall patch**, and restart Windows.
 
-To uninstall, run the app as administrator, click **Uninstall patch**, and restart Windows to finish removing files still in use.
+<p align="center">
+  <img src="assets/demo.gif" alt="Windows Graphics Capture border removal demo">
+</p>
 
-## Build
+## License
 
-On Windows, install stable Rust with the `x86_64-pc-windows-msvc` toolchain and Visual Studio Build Tools with the **Desktop development with C++** workload (including a Windows SDK). See [Tauri's Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows) for setup instructions.
-
-```powershell
-cargo build --release --locked
-```
-
-## Credits
-
-- [DWM Custom Projection Border](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/dwm-custom-projection-border.wh.cpp)
-- [retour](https://github.com/Hpmason/retour-rs) · [pdb](https://github.com/getsentry/pdb) · [windows-rs](https://github.com/microsoft/windows-rs)
-
-Licensed under [MIT](LICENSE).
+[MIT](LICENSE).

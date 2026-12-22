@@ -1,12 +1,12 @@
 [package]
-name = "wgc-borderless-win10"
+name = "wgc-borderless"
 version = "1.0.0"
 edition = "2021"
 license = "MIT"
-description = "Windows 10 WGC yellow border remover in pure Rust + Tauri"
+description = "Removes the yellow border from Windows Graphics Capture."
 
 [[bin]]
-name = "wgc-borderless-win10"
+name = "wgc-borderless"
 path = "src/main.rs"
 
 [dependencies]

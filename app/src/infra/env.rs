@@ -22,8 +22,9 @@ use crate::domain::state::NoticeKind;
 use crate::domain::state::{ActionNotice, SystemSnapshot};
 use crate::infra::task::is_startup_task_registered;
 
+// Keep the install directory stable so existing installations can be removed.
 pub const FOLDER_NAME: &str = "WgcBorderlessWin10";
-pub const EXE_NAME: &str = "wgc-borderless-win10.exe";
+pub const EXE_NAME: &str = "wgc-borderless.exe";
 pub const DLL_NAME: &str = "wgc_border_hook.dll";
 pub const AUTHOR_URL: &str = "https://github.com/zckfw";
 

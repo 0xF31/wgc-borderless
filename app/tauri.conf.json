@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "WGC Patcher",
+  "productName": "WGC Borderless",
   "version": "1.0.0",
-  "identifier": "io.github.zckfw.wgc-borderless-win10",
+  "identifier": "io.github.zckfw.wgc-borderless",
   "build": {
     "frontendDist": "../ui"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "WGC Patcher",
+        "title": "WGC Borderless",
         "width": 440,
         "height": 408,
         "resizable": false,

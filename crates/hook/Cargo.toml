@@ -3,7 +3,7 @@ name = "wgc-hook"
 version = "1.0.0"
 edition = "2021"
 license = "MIT"
-description = "Pure-Rust x64 DWM hook DLL for WGC Patcher"
+description = "Pure-Rust x64 DWM hook DLL for WGC Borderless"
 
 [lib]
 name = "wgc_border_hook"
