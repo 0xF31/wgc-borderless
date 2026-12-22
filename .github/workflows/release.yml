@@ -43,7 +43,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ github.ref_name }}"
-          gh release create $tag `
-            target/release/wgc-borderless.exe `
-            --title "WGC Borderless $tag" `
-            --notes-file target/release/RELEASE_NOTES.md
+          gh release view $tag --json tagName 1>$null 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag target/release/wgc-borderless.exe --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit $tag `
+              --title "WGC Borderless $tag" `
+              --notes-file target/release/RELEASE_NOTES.md
+          } else {
+            gh release create $tag `
+              target/release/wgc-borderless.exe `
+              --title "WGC Borderless $tag" `
+              --notes-file target/release/RELEASE_NOTES.md
+          }
