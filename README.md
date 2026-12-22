@@ -3,7 +3,7 @@
 Removes the yellow border from Windows Graphics Capture.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="WGC Borderless window">
+  <img src="assets/demo.gif" alt="WGC Borderless demo">
 </p>
 
 ## Requirements
@@ -21,10 +21,6 @@ Removes the yellow border from Windows Graphics Capture.
 2. Click **Install patch**.
 
 The patch reapplies automatically at sign-in. To uninstall, run the app as administrator, click **Uninstall patch**, and restart Windows.
-
-<p align="center">
-  <img src="assets/demo.gif" alt="Windows Graphics Capture border removal demo">
-</p>
 
 ## License
 
